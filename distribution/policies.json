@@ -1,0 +1,70 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DisableFirefoxAccounts": true,
+    "DisableAppUpdate": true,
+    "DisableSystemAddonUpdate": true,
+    "DisableDefaultBrowserAgent": true,
+    "DisableFeedbackCommands": true,
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "CaptivePortal": false,
+    "NetworkPrediction": false,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "FirefoxLabs": false
+    },
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "Stories": false,
+      "SponsoredPocket": false,
+      "SponsoredStories": false,
+      "Snippets": false
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false
+    },
+    "SearchEngines": {
+      "Add": [
+        {
+          "Name": "DuckDuckGo (private)",
+          "URLTemplate": "https://duckduckgo.com/?q={searchTerms}",
+          "Method": "GET",
+          "Alias": "@ddg",
+          "Description": "DuckDuckGo without a partner code"
+        }
+      ],
+      "Default": "DuckDuckGo (private)",
+      "Remove": [
+        "Google",
+        "Bing",
+        "DuckDuckGo",
+        "Amazon.com",
+        "eBay",
+        "Perplexity"
+      ],
+      "PreventInstalls": false
+    },
+    "ExtensionSettings": {
+      "securevault@quickopen.ai": {
+        "installation_mode": "allowed",
+        "default_area": "navbar",
+        "private_browsing": true
+      }
+    }
+  }
+}

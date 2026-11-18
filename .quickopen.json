@@ -1,0 +1,20 @@
+{
+  "slug": "fquick-browser",
+  "name": "FQuick Browser",
+  "tagline": "A private web browser on the Gecko engine — no telemetry, no accounts, and no contact with Mozilla or Google unless you open their sites yourself.",
+  "categorySlug": "browsers-extensions",
+  "license": "MPL-2.0",
+  "description": "FQuick Browser is a full desktop web browser built from the Firefox ESR open-source project, rebranded and reconfigured by QuickOpen. Telemetry, experiments, the crash reporter and the self-updater are not compiled in; the settings server, sponsored content, suggestions and account features are removed; and a built-in network guard refuses the browser's own background requests to Mozilla and Google service hosts. The SecureVault Autofill extension is preinstalled. It does not report to QuickOpen either. A second engine beside Quick Browser (Chromium).",
+  "aiStack": "C++/Rust/JS (Gecko engine, MPL-2.0), FQuick branding, patches and build configuration",
+  "platforms": [
+    "linux"
+  ],
+  "buildEntry": "bin/fquick-browser",
+  "engine": {
+    "repo": "quick-open/fquick-browser",
+    "basedOn": "Firefox ESR",
+    "engineLicense": "MPL-2.0",
+    "note": "Built from the Firefox open-source project. Not Firefox, and neither produced nor endorsed by Mozilla."
+  },
+  "platformNotes": "Linux only. A browser renders untrusted remote content, so Windows/macOS are not offered until we can rebuild and re-ship on the upstream ESR schedule there."
+}

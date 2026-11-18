@@ -1,0 +1,26 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FQuick Browser
+GenericName=Web Browser
+Comment=Browse the web. No telemetry, no Mozilla or Google callbacks.
+Exec=fquick-browser %u
+Icon=quickopen-fquick-browser
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=web;browser;internet;www;gecko;privacy;
+StartupNotify=true
+# Must equal what the running window reports (packaging/verify-wmclass.sh).
+# The build sets MOZ_APP_REMOTINGNAME=fquickbrowser, so there is no
+# "-default" suffix here, unlike Quick Mail.
+StartupWMClass=fquickbrowser
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;image/gif;image/jpeg;image/png;image/webp;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=fquick-browser --new-window
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=fquick-browser --private-window

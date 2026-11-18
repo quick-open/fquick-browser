@@ -1,0 +1,56 @@
+# FQuick Browser build configuration.
+# Copied into the source tree root as `mozconfig` by build.sh.
+
+ac_add_options --enable-application=browser
+
+# ---- identity ---------------------------------------------------------------
+# Own branding dir, own binary name, own profile location
+# (~/.config/quickopen/fquickbrowser); the official Mozilla
+# branding is never enabled (trademark, see LICENSING.md). The vendor
+# is an implied option and is set by patches/apply-patches.py instead.
+ac_add_options --with-branding=browser/branding/fquickbrowser
+ac_add_options --with-app-name=fquickbrowser
+ac_add_options --with-app-basename=FQuickBrowser
+ac_add_options --with-distribution-id=ai.quickopen
+# Window class / remoting name without the "-default" channel suffix, so the
+# desktop entry's StartupWMClass can simply be "fquickbrowser".
+export MOZ_APP_REMOTINGNAME=fquickbrowser
+
+# ---- product shape ----------------------------------------------------------
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+# Built against the build box's own Ubuntu 24.04 libraries (glibc 2.39,
+# libstdc++ 13), like Quick Browser: the result runs on 24.04 and on Quick OS.
+# Mozilla's build sysroot is not used; the copy on this box dates from the 140
+# series and is too old for 153, and the newer one is only on Mozilla's
+# toolchain server.
+ac_add_options --without-sysroot
+
+# ---- privacy / fleet rules (same rules the OS enforces) ---------------------
+# Nothing that reports to, or is updated from, Mozilla is compiled in where a
+# build switch exists. Health Report, Normandy (remote experiments) and data
+# reporting are project flags and are switched off by patches/apply-patches.py.
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-default-browser-agent
+ac_add_options --disable-necko-wifi
+# No service keys of any kind (location, Safe Browsing): none are passed, so
+# none are compiled in.
+
+# ---- the preinstalled SecureVault extension ----------------------------------
+# Add-ons inside the application directory need no Mozilla signature. That is
+# how the SecureVault extension ships: it is installed by our signed package
+# into <appdir>/browser/extensions, never downloaded. Everything a user
+# installs still has to carry a valid signature.
+ac_add_options --with-unsigned-addon-scopes=app
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-fquickbrowser
+
+# ---- toolchain ----------------------------------------------------------------
+# Rust from Ubuntu's archive (pin.txt). Named explicitly because configure
+# otherwise prefers a rustup toolchain in ~/.cargo, whose version floats.
+export RUSTC=/usr/lib/rust-1.91/bin/rustc
+export CARGO=/usr/lib/rust-1.91/bin/cargo
+export RUSTDOC=/usr/lib/rust-1.91/bin/rustdoc

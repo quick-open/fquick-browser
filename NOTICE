@@ -1,0 +1,55 @@
+FQuick Browser
+Copyright (c) 2026 QuickOpen
+
+This product is built from the Firefox open-source project (mozilla-central),
+licensed under the Mozilla Public License, version 2.0. A copy of the MPL-2.0
+is distributed alongside this file and is also available at
+https://mozilla.org/MPL/2.0/.
+
+FQuick Browser is NOT Firefox, and is neither produced nor endorsed by Mozilla.
+"Firefox", "Mozilla" and their logos are trademarks of the Mozilla Foundation
+and are not licensed under the MPL; FQuick Browser therefore ships its own
+name, icons and vendor identity, and the official Mozilla branding is never
+enabled in this build.
+
+SOURCE AVAILABILITY (MPL-2.0 section 3.2)
+-----------------------------------------
+The exact recipe that produces this binary is published at
+
+    https://github.com/quick-open/fquick-browser
+
+and consists of:
+
+  * pin.txt      the precise upstream release this is built from, with the
+                 source tarball URL; the tarball is verified against upstream's
+                 published SHA256SUMS before use.
+  * patches/     every modification made to MPL-covered files, as a script that
+                 applies them by exact-string match and fails loudly if upstream
+                 has moved.
+  * defaults/    the default preferences compiled into the application.
+  * branding/    the generator for FQuick Browser's own branding directory.
+  * mozconfig    the build configuration.
+  * build.sh     the build itself.
+
+Modifications made to MPL-covered files remain under the MPL-2.0.
+
+WHAT WAS CHANGED FROM UPSTREAM
+------------------------------
+  * Product identity (name, vendor, profile location, icons) rebranded, as the
+    trademark terms require.
+  * No contact with Mozilla. Telemetry, Health Report, remote experiments
+    (Normandy/Nimbus), the crash reporter, the self-updater and the default
+    browser agent are not compiled in. Remote Settings has no server and never
+    polls. Accounts/Sync, sponsored content, suggestions, recommendations,
+    plugin downloads, connectivity probes, push and automatic add-on update
+    checks are off and their addresses removed. A compiled-in network guard
+    refuses the browser's own background requests to Mozilla service hosts and
+    to the Google endpoints upstream calls (Safe Browsing, location).
+  * There is no auto-updater; updates arrive through the AIQuick apt channel.
+  * The SecureVault Autofill extension is preinstalled from the package.
+
+THIRD-PARTY COMPONENTS
+----------------------
+The Firefox source tree vendors a large number of third-party libraries, each
+retaining its own license. Their notices are preserved inside the source tree
+and are reproduced in the application under about:license.
