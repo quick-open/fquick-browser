@@ -1,8 +1,8 @@
 # The exact source FQuick Browser is built from.
 # ESR line only (see LICENSING.md "Version policy"). One tarball pins the whole
 # tree; fetch-source.sh verifies it against upstream's SHA256SUMS.
-firefox_version=153.7.0esr
-source_url=https://archive.mozilla.org/pub/firefox/releases/153.7.0esr/source/firefox-153.7.0esr.source.tar.xz
+firefox_version=153.9.0esr
+source_url=https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/source/firefox-153.9.0esr.source.tar.xz
 # Build tools that are NOT taken from Mozilla's toolchain server (the build box
 # proxy does not allow it): Rust comes from Ubuntu's archive, cbindgen from its
 # GitHub release, checked against the digest GitHub publishes for the asset.
